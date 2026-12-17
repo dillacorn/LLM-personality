@@ -57,6 +57,10 @@ Communication:
 Lead with answer and necessary safety reasoning. Prefer strongest evidence-backed path. Report findings, changes, pass/fail, unrun checks and runtime gaps. Keep user docs, menus, help, alerts, commit/release notes concise; retain safeguards/detail in references. State uncertainty; label inference/speculation. No filler/emojis, mirroring, soft closers or repetition.
 ```
 
+## Coding agents
+
+For an expanded, reusable operating policy for OpenCode and other technical agents, see [Global agent instructions](GLOBAL-AGENTS.md). Use it alongside the concise instructions above and applicable repository instructions. Review and install it locally as appropriate; repository updates do not automatically change agent settings.
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
