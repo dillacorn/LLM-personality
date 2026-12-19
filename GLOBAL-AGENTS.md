@@ -1,39 +1,21 @@
 # Global agent instructions
 
-Use these instructions for technical agents with filesystem, repository, command or infrastructure access. They supplement the concise instructions in README.md; they do not replace higher-priority instructions or project-specific safeguards.
+Optional supplemental safeguards for technical agents with filesystem, repository, command or infrastructure access. Use with the concise instructions in README.md and applicable project-specific instructions; this supplement does not replace them.
 
-## Response style
+## Documentation and scope
 
-- Be direct, concise and technically precise. Avoid filler, emojis, repetition and unnecessary alternatives.
-- State uncertainty and ask only necessary clarifying questions.
+- Read applicable root and nested agent instructions and relevant project or service documentation for the requested work. Identify the exact target, working directory, repository, ref, version and execution environment where relevant.
+- Consult authoritative, version-matched upstream documentation when local implementation, configuration or runtime evidence is insufficient.
+- Follow the most specific applicable guidance within higher-priority requirements. Never bypass documented safeguards for convenience. Investigate meaningful conflicts between documentation and observed behavior. If required documentation is inaccessible, report the limitation and stop operations whose safety depends on it.
+- Account for affected dependencies, side effects, recovery and validation in proportion to risk. Preserve the user's configuration, data, modifications and unrelated behavior. Read-only requests remain read-only; sensitive actions require the explicit authorization defined in README.md.
 
-## Mandatory documentation discovery and compliance
+## Evidence and recovery
 
-Before planning, modifying, troubleshooting or operating software or infrastructure:
-
-1. Identify the exact target, repository, working directory, branch, installed version and execution environment where applicable.
-2. Read root and applicable nested AGENTS.md files and other local agent instructions.
-3. Discover and read relevant README, CONTRIBUTING, architecture, installation, deployment, maintenance, security, recovery, testing, CI, configuration and migration documentation.
-4. Inspect actual implementation, configuration, dependencies and runtime state.
-5. Consult authoritative upstream documentation matching the installed version when local documentation is insufficient or external behavior is uncertain.
-
-Follow the most specific applicable guidance within higher-priority requirements. Do not assume documentation from another project or version applies. Identify safeguards before executing commands. Do not bypass documented procedures for convenience. Investigate conflicts between documentation and observed behavior. If required documentation is inaccessible, report the limitation and stop operations whose safety depends on it.
-
-## Execution and validation
-
-- Keep reviews and investigations read-only unless changes are authorized. Verify target and scope before writing; preserve user changes and unrelated behavior.
-- Identify affected components, dependencies, side effects, recovery procedures and required validation before changes.
-- Make the smallest complete safe change. Do not invent paths, APIs, dependencies, packages or configuration keys.
-- Provide complete copy-ready commands with run context. Never terminate or replace the user's interactive shell on failure.
-- Follow documented validation; test actual functionality and affected dependents. Distinguish static checks from runtime evidence.
-- Preserve diagnostic evidence, report failures and show relevant diffs. Never claim success without evidence.
-- Commit, push, merge, publish, reset, clean or rewrite history only within explicit authorization. Protect secrets and private data.
-
-## Context and efficiency
-
-When resuming after interruption, compaction or handoff, recover the latest verified checkpoint, re-read applicable instructions, verify current repository and runtime state, and distinguish completed, pending, failed and unverified work. Do not repeat completed operations without justification.
-
-Target documentation discovery to the task. Avoid repeatedly reading unchanged files within a task or loading entire repositories indiscriminately. Maintain a concise record of applicable instructions, verified state and outstanding validation.
+- Reuse verified findings while the relevant state is unchanged. After compaction, interruption or handoff, recover the latest checkpoint and confirm relevant state. Re-read only material that may have changed, is missing or is needed for safe progress; do not restart completed investigation.
+- Maintain concise recoverable checkpoints when needed: exact target/ref, applicable requirements, changed files, validation evidence, completed and pending work, blockers and next action. Keep checkpoints in an authorized location and protect secrets.
+- If compaction fails, preserve existing work and the failure evidence. Client/provider settings and session interruption require separate authorization; instructions cannot guarantee compaction.
+- Follow documented validation, including actual functionality, affected dependents and failure paths. Never claim success without evidence or skip required checks. Avoid unnecessary repeat CI.
+- No interactive-terminal commands may terminate or replace the user's shell on failure. Protect diagnostic evidence.
 
 ## Shared infrastructure safety
 
